@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Prediction Result</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #eef3f7;
+      }
+
+      .card {
+        border: none;
+
+        border-radius: 15px;
+
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      img {
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container mt-5">
+      <div class="card p-4">
+        <h2 class="text-center text-success">Prediction Result</h2>
+
+        {% if error %}
+
+        <div class="alert alert-danger">{{ error }}</div>
+
+        {% else %}
+
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Uploaded Image</h4>
+
+            <img src="/uploads/{{ image_filename }}" class="img-fluid" />
+          </div>
+
+          <div class="col-md-6">
+            <h4>Prediction</h4>
+
+            <img src="/static/predictions/predictions.jpg" class="img-fluid" />
+          </div>
+        </div>
+
+        <hr />
+
+        <h4>Detected Disease</h4>
+
+        <ul class="list-group">
+          {% for object in object_list %}
+
+          <li class="list-group-item">{{ object }}</li>
+
+          {% endfor %}
+        </ul>
+
+        <hr />
+
+        <h4>Fertilizer Recommendation</h4>
+
+        <ul class="list-group">
+          {% for fertilizer in fertilizer_list %}
+
+          <li class="list-group-item list-group-item-success">
+            {{ fertilizer }}
+          </li>
+
+          {% endfor %}
+        </ul>
+
+        {% endif %}
+
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-primary"> Upload Another Image </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
