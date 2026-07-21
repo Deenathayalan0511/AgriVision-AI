@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+
+# Ignore files inside uploads and predictions
+uploads/*
+predictions/*
+
+# Keep the folders
+!uploads/.gitkeep
+!predictions/.gitkeep
