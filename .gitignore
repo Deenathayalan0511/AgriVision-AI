@@ -11,7 +11,7 @@ __pycache__/
 # Environment variables
 .env
 
-# Ignore files inside uploads and predictions
+# Ignore generated images
 uploads/*
 predictions/*
 
