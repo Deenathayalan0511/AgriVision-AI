@@ -11,6 +11,8 @@ import shutil
 
 app = FastAPI()
 
+model = YOLO("best.pt") 
+
 UPLOAD_FOLDER = "uploads"
 PREDICTIONS_FOLDER = "predictions"
 
@@ -43,13 +45,16 @@ def boundingboxPredicted(results, model, image_path: str) -> str:
 
     return ""
 
+def run_object_detection(image_path):
 
-def run_object_detection(image_path: str):
-    model_path = "best.pt"
-    
-    infer = YOLO(model_path)
-    result = infer.predict(image_path)
-    item_counts = Counter(infer.names[int(c)] for r in result for c in r.boxes.cls)
+    result = model.predict(image_path)
+
+    item_counts = Counter(
+        model.names[int(c)]
+        for r in result
+        for c in r.boxes.cls
+    )
+
     object_list = list(item_counts.keys())
 
     fertilizer_info = {
@@ -64,7 +69,8 @@ def run_object_detection(image_path: str):
     }
 
     fertilizer_list = [fertilizer_info[obj] for obj in object_list]
-    return object_list, result, infer, fertilizer_list
+
+    return object_list, result, model, fertilizer_list
 
 
 @app.get("/", response_class=HTMLResponse)
