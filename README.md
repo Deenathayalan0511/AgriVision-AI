@@ -55,3 +55,20 @@ Open:
 ```
 http://127.0.0.1:8000
 ```
+## 📸 Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Upload Image
+
+![Upload Page](screenshots/result2.png)
+
+### Disease Detection Result
+
+![Detection Result](screenshots/result3.png)
+
+### Bounding Box Prediction
+
+![Prediction](screenshots/result3.png)
